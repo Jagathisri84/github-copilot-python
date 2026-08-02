@@ -1,0 +1,30 @@
+{
+  "project": "GitHub Copilot Python Sudoku Refactoring Assignment",
+  "prompts": [
+    {
+      "step": 1,
+      "title": "Project Analysis",
+      "prompt": "Analyze this entire Sudoku Flask project.\n\nDo not modify any files yet.\n\nExplain:\n1. Current folder structure\n2. Responsibilities of every Python file\n3. HTML/CSS/JavaScript architecture\n4. How puzzles are generated\n5. How puzzle validation currently works\n6. Which parts should be refactored\n7. Suggest a modern Flask project architecture.\n\nOnly provide analysis and a refactoring plan."
+    },
+    {
+      "step": 2,
+      "title": "Testing Framework",
+      "prompt": "Before making any code changes, help me set up automated testing for this Flask Sudoku application.\n\nRequirements:\n\n- Use pytest\n- Create a tests folder\n- Configure pytest\n- Add initial unit tests that verify the current Sudoku functionality without changing application behavior\n- Explain every file that is created\n- Do not refactor production code yet."
+    },
+    {
+      "step": 3,
+      "title": "Project Refactoring",
+      "prompt": "Refactor this Sudoku Flask project into a clean, modular architecture.\n\nRequirements:\n\n- Preserve existing functionality\n- Separate game logic from Flask routes\n- Move Sudoku solving logic into services\n- Organize templates, static assets, and utility functions\n- Improve naming\n- Remove duplicated code\n- Add docstrings\n- Follow PEP8\n- Keep commits small so I can verify every change.\n\nRefactor only one logical component at a time."
+    },
+    {
+      "step": 4,
+      "title": "Difficulty Selector",
+      "prompt": "Add Sudoku difficulty selection.\n\nRequirements:\n\nEasy\nMedium\nHard\n\nEach difficulty should generate puzzles with different numbers of prefilled cells.\n\nSuggested ranges:\n\nEasy: 40–45 clues\nMedium: 30–35 clues\nHard: 22–28 clues\n\nThe puzzle generator must still create valid Sudoku boards.\n\nUpdate Flask routes, templates, and UI."
+    },
+    {
+      "step": 5,
+      "title": "Remaining Features Implementation",
+      "prompt": "You are a senior Python Flask software engineer. Continue from the current state of this project.\n\nThe project has already been:\n- analyzed\n- refactored into a clean architecture\n- configured with pytest\n- cleaned for code quality\n- implemented with a working Difficulty Selector (Easy, Medium, Hard)\n\nDo NOT recreate or undo any existing work.\n\nImplement ALL remaining assignment requirements in this session while preserving existing functionality.\n\nRemaining features:\n- Unique Sudoku solution validation\n- Live input validation with immediate feedback\n- Puzzle completion detection with success message\n- Hint button that fills one correct cell and locks it\n- Check Puzzle button that highlights incorrect entries\n- Game timer (MM:SS)\n- Top 10 leaderboard storing player name, time, and difficulty using browser localStorage\n- Dark mode toggle with persisted preference\n- Responsive layout for desktop, tablet, and mobile\n- Alternating colors for each 3×3 Sudoku block\n- Accessibility improvements including keyboard navigation, focus indicators, semantic HTML, ARIA labels, and color contrast\n- Update pytest tests where necessary\n- Update README.md with installation, features, running instructions, tests, folder structure, and technologies.\n\nRequirements:\n- Do not rewrite the project.\n- Preserve existing functionality.\n- Modify only necessary files.\n- Follow PEP8.\n- Avoid duplicated code.\n- Explain modified files.\n- Finish with a summary, modified file list, pytest command, and a checklist confirming every assignment requirement has been implemented."
+    }
+  ]
+}

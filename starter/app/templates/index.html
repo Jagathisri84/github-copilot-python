@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Sudoku online with multiple difficulty levels">
+  <title>Sudoku Game</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>Sudoku Game</h1>
+      <button id="dark-mode-toggle" class="dark-mode-btn" type="button" aria-label="Toggle dark mode" title="Toggle Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="game-section">
+      <div class="controls-top">
+        <div class="difficulty-selector">
+          <label for="difficulty">Difficulty:</label>
+          <select id="difficulty" aria-label="Select puzzle difficulty">
+            <option value="easy">Easy (40-45 clues)</option>
+            <option value="medium" selected>Medium (30-35 clues)</option>
+            <option value="hard">Hard (22-28 clues)</option>
+          </select>
+        </div>
+
+        <div class="timer-display">
+          <span id="timer" aria-label="Elapsed time" aria-live="polite">00:00</span>
+        </div>
+      </div>
+
+      <div id="sudoku-board" role="grid" aria-label="Sudoku game board"></div>
+
+      <div class="message-box">
+        <span id="message" role="status" aria-live="assertive"></span>
+      </div>
+
+      <div class="controls-bottom">
+        <button id="new-game" type="button" aria-label="Start a new game">New Game</button>
+        <button id="check-solution" type="button" aria-label="Check your solution">Check Solution</button>
+        <button id="hint-btn" type="button" aria-label="Get a hint by filling one cell">Hint</button>
+      </div>
+    </div>
+
+    <div class="leaderboard-section">
+      <h2>Top 10 Scores</h2>
+      <div class="leaderboard-controls">
+        <button id="clear-leaderboard" type="button" aria-label="Clear all scores">Clear Scores</button>
+      </div>
+      <table class="leaderboard-table" aria-label="Top 10 players by completion time">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Time</th>
+            <th>Hints</th>
+            <th>Difficulty</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr>
+            <td colspan="5" class="no-scores">No scores yet. Complete a puzzle!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Completion Modal -->
+  <div id="completion-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-time">
+    <div class="modal-content">
+      <h2 id="modal-title">🎉 Puzzle Solved!</h2>
+      <p id="modal-time">Time: 00:00</p>
+      <p>Congratulations! Enter your name to save your score.</p>
+      <input type="text" id="player-name" placeholder="Enter your name" maxlength="20" aria-label="Enter your name">
+      <div class="modal-buttons">
+        <button id="save-score" type="button" aria-label="Save your score">Save Score</button>
+        <button id="close-modal" type="button" aria-label="Close dialog and play another game">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
